@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+  <title>truecount: is the AI’s count right?</title>
+  <meta name="description" content="An AI sorted your survey answers, reviews or comments. Check a few by hand and get the true shares.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f6d3d6'/%3E%3Crect x='7' y='7' width='18' height='18' fill='white' stroke='%231d1518' stroke-width='2.5'/%3E%3Cpath d='M11 11l10 10M21 11L11 21' stroke='%231d1518' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <p class="name">truecount</p>
+    <a href="https://github.com/Thinuda-GIT/truecount">Source code</a>
+  </header>
+  <main>
+    <section id="start">
+      <div class="lead">
+        <h1>Is the AI’s count right?</h1>
+        <p>An AI sorted your survey answers, reviews or comments. Check a few by hand and get the true shares.</p>
+      </div>
+      <div class="load">
+        <label class="drop" id="drop"><input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx"><b>Choose a CSV or Excel file</b><span>One row per text, with the AI’s label in a column. You can also drop it here. It stays on your device.</span></label>
+        <p>No file at hand? <button type="button" class="plain" id="try">Try it with 1,200 made-up hotel reviews</button></p>
+        <p class="bad" id="problem" role="alert" hidden></p>
+      </div>
+      <form id="setup" hidden>
+        <h2 id="found" tabindex="-1"></h2>
+        <div class="row">
+          <label>The text to read <select id="text"></select></label>
+          <label>The AI’s label <select id="ai"></select></label>
+          <label>Already checked by a person <select id="human"></select></label>
+          <label>Rows to check <input id="count" type="number" min="10" max="5000" value="100"></label>
+        </div>
+        <p id="kinds"></p>
+        <p class="bad" id="wrong" role="alert" hidden></p>
+        <p><button class="press" id="go">Start checking</button></p>
+      </form>
+      <div id="sample">
+        <h2>What 100 checks can show</h2>
+        <p>An AI sorted 1,200 made-up hotel reviews. It read polite complaints as praise. The checks found out.</p>
+        <p class="legend"><span><i class="ring"></i> The AI’s count</span><span><i class="band"></i> The true share and the range it is in</span></p>
+        <div class="chart" id="samplechart"></div>
+      </div>
+    </section>
+
+    <section id="check" hidden aria-label="Check the rows">
+      <p id="where"></p>
+      <progress id="done" aria-label="Rows checked"></progress>
+      <blockquote id="words" aria-live="polite" tabindex="-1"></blockquote>
+      <h2 id="ask">What is it really?</h2>
+      <div id="ballot" role="group" aria-labelledby="ask"></div>
+      <p class="tools"><button type="button" class="plain" id="skip">I cannot tell</button><button type="button" class="plain" id="back">Go back one</button><button type="button" class="plain" id="peek">See the result so far</button><button type="button" class="plain" id="auto" hidden>Fill in the checks for me</button></p>
+      <p class="soft">The AI’s label stays hidden, so it cannot sway you. You can use the number keys.</p>
+    </section>
+
+    <section id="result" hidden aria-label="Result">
+      <h2 id="headline" tabindex="-1"></h2>
+      <p id="sub"></p>
+      <p class="legend"><span><i class="ring"></i> The AI’s count</span><span><i class="band"></i> The true share and the range it is in</span><span id="reallegend"><i class="tick"></i> The real answer</span></p>
+      <div class="chart" id="chart"></div>
+      <div class="actions"><button type="button" class="press" id="more"></button><span id="help"></span></div>
+
+      <h2>How far can you trust each label?</h2>
+      <div class="scroll"><table id="trust"></table></div>
+      <details id="differ"><summary></summary><p class="soft">Change yours only if you pressed the wrong button. Do not change it because the AI said so.</p><ul></ul></details>
+
+      <h2>For your report</h2>
+      <textarea id="report" readonly aria-label="Text for your report"></textarea>
+      <p class="tools"><button type="button" class="press" id="copy">Copy the text</button><button type="button" class="plain" id="save">Download my checks</button><button type="button" class="plain" id="again">Use another file</button></p>
+    </section>
+  </main>
+  <noscript><p>This page needs JavaScript to read your file.</p></noscript>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

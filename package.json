@@ -1,0 +1,16 @@
+{
+  "name": "truecount",
+  "version": "1.0.0",
+  "description": "An AI sorted your survey answers, reviews or comments. Check a few by hand and get the true shares.",
+  "license": "MIT",
+  "author": "Thinuda Weththasingha",
+  "homepage": "https://thinuda-git.github.io/truecount/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/truecount.git"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
